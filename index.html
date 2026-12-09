@@ -10,11 +10,8 @@
 @font-face{font-family:'TeX Gyre Pagella';src:url(eng_serif_bold.otf);font-weight:700}
 html,body{width:100%;height:100%;overflow:hidden;background:#f3e4cc}
 #blur{position:fixed;inset:-40px;background:url(eng_base.jpg) center/cover;filter:blur(22px) brightness(.95)}
-#stage{position:absolute;left:50%;top:50%;width:540px;height:960px;overflow:hidden;transform-origin:50% 50%;box-shadow:0 0 50px rgba(90,40,20,.25)}
+#stage{position:absolute;left:50%;top:50%;opacity:0;transition:opacity .6s;width:540px;height:960px;overflow:hidden;transform-origin:50% 50%;box-shadow:0 0 50px rgba(90,40,20,.25)}
 .spr{display:block}
-#open{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16vh;cursor:pointer}
-#open .btn{font-family:'TeX Gyre Pagella',serif;letter-spacing:.25em;font-size:14px;color:#7c1d2b;background:rgba(255,250,240,.9);border:1px solid #c9a45a;padding:14px 26px;border-radius:40px;box-shadow:0 0 25px rgba(255,214,140,.9);animation:pl 1.6s ease-in-out infinite}
-@keyframes pl{50%{transform:scale(1.06)}}
 #replay{position:fixed;right:16px;bottom:16px;z-index:9;display:none;font:13px 'TeX Gyre Pagella',serif;letter-spacing:.15em;color:#7c1d2b;background:rgba(255,250,240,.92);border:1px solid #c9a45a;padding:10px 16px;border-radius:30px}
 #plate{position:absolute;left:-11.2px;top:0;width:960px;height:1639px;transform:scale(.585723);transform-origin:0 0}
 #bgimg{position:absolute;inset:0;width:960px;height:1639px;transform-origin:50% 55%}
@@ -28,7 +25,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#f3e4cc}
 canvas{position:absolute;left:0;top:0;width:540px;height:960px}
 </style></head><body>
 <div id="blur"></div>
-<div id="open"><div class="btn">TAP TO OPEN</div></div>
 <button id="replay">&#8635; REPLAY</button>
 <video id="song" playsinline preload="auto" style="display:none"><source src="eng.mp3" type="audio/mpeg"><source src="eng.mpeg"></video>
 <div id="stage">
@@ -280,21 +276,30 @@ function render(t){
  BF.forEach((b,i)=>butterfly(b,t,i));
  const br=Math.min(1,0.35+t*1.3);document.getElementById('stage').style.filter=br<1?`brightness(${br})`:'none';
 }
-window.render=render;render(1.2);
-// ---- live player ----
+window.render=render;render(0);
+// ---- live player (opens directly) ----
 const stage=document.getElementById('stage'),song=document.getElementById('song'),END=31;
-function fit(){const k=Math.min(innerWidth/540,innerHeight/960);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
-fit();addEventListener('resize',fit);
-let start=null,running=false;
-function loop(now){if(!running)return;if(start===null)start=now;let t=(now-start)/1000;
+let lastW=0,lastH=0;
+function fit(){
+ const vv=window.visualViewport;
+ const W=Math.round(vv?vv.width:document.documentElement.clientWidth),H=Math.round(vv?vv.height:document.documentElement.clientHeight);
+ if(W===lastW&&H===lastH)return;lastW=W;lastH=H;
+ const k=Math.min(W/540,H/960);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));
+let start=null,running=false,curT=0;
+function loop(now){if(!running)return;fit();if(start===null)start=now;let t=(now-start)/1000;
  if(!song.paused&&song.currentTime>0&&Math.abs(song.currentTime-t)>0.25){start=now-song.currentTime*1000;t=song.currentTime}
+ curT=t;
  if(t>=END){render(END);running=false;document.getElementById('replay').style.display='block';return}
  render(t);requestAnimationFrame(loop)}
-function play(){document.getElementById('open').style.display='none';document.getElementById('replay').style.display='none';
- try{song.currentTime=0;song.play().catch(()=>{})}catch(e){}
- start=null;running=true;requestAnimationFrame(loop)}
-document.getElementById('open').addEventListener('click',play);
-document.getElementById('replay').addEventListener('click',play);
-
+function startSong(at){try{song.currentTime=at;const p=song.play();if(p)p.catch(()=>{})}catch(e){}}
+function play(){document.getElementById('replay').style.display='none';
+ startSong(0);start=null;running=true;requestAnimationFrame(loop)}
+// phones block sound until the first touch: start the song on the first touch, in sync with the animation
+function unlock(){if(song.paused&&running){startSong(curT)}}
+['pointerdown','touchstart','click','keydown','scroll'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+document.getElementById('replay').addEventListener('click',e=>{e.stopPropagation();play()});
+function go(){fit();stage.style.opacity=1;play()}
+if(document.readyState==='complete')go();else addEventListener('load',go);
 </script>
 </body></html>
