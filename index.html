@@ -16,6 +16,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#f3e4cc}
 #plate{position:absolute;left:-11.2px;top:0;width:960px;height:1639px;transform:scale(.585723);transform-origin:0 0}
 #bgimg{position:absolute;inset:0;width:960px;height:1639px;transform-origin:50% 55%}
 .sc{position:absolute;inset:0}
+#flw{position:absolute;left:0;top:0;width:960px;height:1639px;transform-origin:50% 55%;filter:saturate(.62) brightness(1.08) contrast(.9)}
 #flw div{position:absolute;will-change:transform,opacity}
 .e{position:absolute;opacity:0;will-change:transform,opacity}
 .t{left:0;width:960px;text-align:center}
@@ -83,16 +84,44 @@ canvas{position:absolute;left:0;top:0;width:540px;height:960px}
  <div class="sc" id="s5">
   <div class="e" data-t="25.2" data-d="0.8" style="left:230px;top:250px;width:500px;height:420px">
    <svg width="500" height="420" viewBox="-250 -330 500 420" style="overflow:visible">
-    <defs>
-     <radialGradient id="halo"><stop offset="0" stop-color="#fff3cf" stop-opacity="1"/><stop offset=".45" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
-     <linearGradient id="pet" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff4f6"/><stop offset=".55" stop-color="#f8b9cd"/><stop offset="1" stop-color="#e2507f"/></linearGradient>
-     <linearGradient id="petb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fde6ee"/><stop offset=".6" stop-color="#f29ab8"/><stop offset="1" stop-color="#cf3d70"/></linearGradient>
-     <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb57a"/><stop offset="1" stop-color="#5d7d4a"/></linearGradient>
-     <radialGradient id="seed"><stop offset="0" stop-color="#fff1a8"/><stop offset="1" stop-color="#e0a92e"/></radialGradient>
-    </defs>
-    <g id="rays" opacity=".0"></g>
-    <circle id="haloC" cx="0" cy="-120" r="210" fill="url(#halo)"/>
-    <g transform="translate(0 20) scale(1.3)"><g id="lotus"></g></g>
+    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#d9a93e"/><stop offset=".6" stop-color="#fff4c9"/><stop offset="1" stop-color="#a87522"/></linearGradient>
+    <radialGradient id="dg"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dff4ff"/><stop offset="1" stop-color="#9fd2f0"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#fff3cf" stop-opacity="1"/><stop offset=".45" stop-color="#ffe2a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient></defs>
+    <g id="rays" opacity="0"></g>
+    <circle id="haloC" cx="0" cy="-120" r="200" fill="url(#halo)" opacity="0"/>
+    <g id="ringG" opacity="0">
+     <defs>
+      <linearGradient id="vel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3283f"/><stop offset=".5" stop-color="#7c1d2b"/><stop offset="1" stop-color="#4e0f1a"/></linearGradient>
+      <linearGradient id="velS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c1220"/><stop offset=".5" stop-color="#9a2a40"/><stop offset="1" stop-color="#5c1220"/></linearGradient>
+      <linearGradient id="sat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#f3e2c6"/><stop offset="1" stop-color="#e3c99f"/></linearGradient>
+      <linearGradient id="cush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0405a"/><stop offset="1" stop-color="#6e1626"/></linearGradient>
+      <linearGradient id="gtr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a87522"/><stop offset=".5" stop-color="#fff1b8"/><stop offset="1" stop-color="#a87522"/></linearGradient>
+     </defs>
+     <ellipse cx="0" cy="88" rx="105" ry="12" fill="#5a2a1a" opacity=".18"/>
+     <g id="lidG">
+      <rect x="-86" y="-118" width="172" height="100" rx="24" fill="url(#vel)"/>
+      <rect x="-86" y="-118" width="172" height="100" rx="24" fill="none" stroke="url(#gtr)" stroke-width="3"/>
+      <rect x="-72" y="-106" width="144" height="80" rx="16" fill="url(#sat)"/>
+      <path d="M-60 -98 Q0 -84 60 -98" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+      <text x="0" y="-80" text-anchor="middle" font-family="TeX Gyre Chorus" font-size="26" fill="#a87d35">S &amp; U</text>
+     </g>
+     <rect x="-92" y="-22" width="184" height="34" rx="8" fill="#3d0a14"/>
+     <g id="ringsIn">
+      <g transform="translate(0 -30) scale(.9)">
+       <circle cx="-15" cy="0" r="24" fill="none" stroke="#8a5f1c" stroke-width="9"/><circle cx="-15" cy="0" r="24" fill="none" stroke="url(#rg)" stroke-width="6.5"/>
+       <circle cx="15" cy="0" r="24" fill="none" stroke="#8a5f1c" stroke-width="9"/><circle cx="15" cy="0" r="24" fill="none" stroke="url(#rg)" stroke-width="6.5"/>
+       <path d="M-15 24 A24 24 0 0 0 6 12" fill="none" stroke="#8a5f1c" stroke-width="9"/><path d="M-15 24 A24 24 0 0 0 6 12" fill="none" stroke="url(#rg)" stroke-width="6.5"/>
+       <g transform="translate(15 -26)"><path d="M-9 0 L-5 -7 L5 -7 L9 0 L0 10Z" fill="url(#dg)" stroke="#7fb6d8" stroke-width=".8"/><path d="M-5 -7 L0 0 L5 -7 M-9 0 L9 0" stroke="#9ccbe6" stroke-width=".6" fill="none"/>
+       <path class="glint" d="M0-12L1.5-1.5L12 0L1.5 1.5L0 12L-1.5 1.5L-12 0L-1.5-1.5Z" fill="#fff" transform="translate(4 -4)"/></g>
+      </g>
+     </g>
+     <rect x="-82" y="-10" width="164" height="22" rx="11" fill="url(#cush)"/>
+     <path d="M-60 -2 Q0 4 60 -2" stroke="#4e0f1a" stroke-width="2" fill="none" opacity=".6"/>
+     <rect x="-96" y="10" width="192" height="72" rx="12" fill="url(#velS)"/>
+     <rect x="-96" y="10" width="192" height="8" fill="url(#gtr)"/>
+     <rect x="-96" y="10" width="192" height="72" rx="12" fill="none" stroke="url(#gtr)" stroke-width="2.5"/>
+     <path d="M-80 30 Q0 22 80 30" stroke="#fff" stroke-width="2" fill="none" opacity=".18"/>
+    </g>
     <g id="lsp" fill="#fff6d0"></g>
    </svg></div>
   <div class="e t ital" data-t="26.2" style="top:688px;font-size:42px;line-height:1.5">Awaiting your gracious presence<br>&amp; blessings</div>
@@ -224,36 +253,27 @@ function extra(t){
 }
 
 
-(function(){
- let r='';for(let i=0;i<24;i++)r+=`<path transform="rotate(${i*15})" d="M-6 -60 L0 -250 L6 -60Z" fill="#f5d27a" opacity=".35"/>`;
- document.getElementById('rays').innerHTML=r;
- const L=document.getElementById('lotus');
- const P='M0 0 C-30 -40 -34 -110 0 -170 C34 -110 30 -40 0 0Z';
- const P2='M0 0 C-26 -36 -28 -96 0 -150 C28 -96 26 -36 0 0Z';
- let h=`<g id="pads"><ellipse cx="-110" cy="10" rx="120" ry="30" fill="url(#leaf)" opacity=".95"/><ellipse cx="115" cy="14" rx="115" ry="28" fill="url(#leaf)"/><path d="M-110 10 L-30 4 M115 14 L40 6" stroke="#4d6a3c" stroke-width="2"/></g>`;
- const rows=[{n:9,sp:21,f:'url(#petb)',p:P,s:1.0,d:0},{n:5,sp:20,f:'url(#pet)',p:P,s:.92,d:.35},{n:3,sp:16,f:'url(#pet)',p:P2,s:.9,d:.7}];
- h+=`<g id='back'></g>`;rows.forEach((rw,ri)=>{for(let i=0;i<rw.n;i++){const off=i-(rw.n-1)/2;h+=`<path class="lp" data-a="${off*rw.sp}" data-d="${rw.d}" data-s="${rw.s}" d="${rw.p}" fill="${rw.f}" stroke="#c9557d" stroke-width="1.3" opacity="0"/>`}});
- 
- L.innerHTML=h;
- L.innerHTML+=`<defs><linearGradient id='rg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fff1b8'/><stop offset='.35' stop-color='#d9a93e'/><stop offset='.6' stop-color='#fff4c9'/><stop offset='1' stop-color='#a87522'/></linearGradient><radialGradient id='dg'><stop offset='0' stop-color='#ffffff'/><stop offset='.6' stop-color='#dff4ff'/><stop offset='1' stop-color='#9fd2f0'/></radialGradient></defs><g class='diya'><circle cx='-14' cy='-78' r='22' fill='none' stroke='#8a5f1c' stroke-width='9'/><circle cx='-14' cy='-78' r='22' fill='none' stroke='url(#rg)' stroke-width='6.5'/><circle cx='14' cy='-74' r='22' fill='none' stroke='#8a5f1c' stroke-width='9'/><circle cx='14' cy='-74' r='22' fill='none' stroke='url(#rg)' stroke-width='6.5'/><path d='M-14 -56 A22 22 0 0 0 4 -66' fill='none' stroke='#8a5f1c' stroke-width='9'/><path d='M-14 -56 A22 22 0 0 0 4 -66' fill='none' stroke='url(#rg)' stroke-width='6.5'/><g class='flame' transform='translate(14 -99)'><path d='M-8 0 L-4 -6 L4 -6 L8 0 L0 9Z' fill='url(#dg)' stroke='#7fb6d8' stroke-width='.8'/><path d='M-4 -6 L0 0 L4 -6 M-8 0 L8 0' stroke='#9ccbe6' stroke-width='.6' fill='none'/><path class='glint' d='M0-12L1.5-1.5L12 0L1.5 1.5L0 12L-1.5 1.5L-12 0L-1.5-1.5Z' fill='#fff' transform='translate(4 -4)'/></g></g>`;
- let sp='';for(let i=0;i<14;i++)sp+=`<path class="ls" data-i="${i}" d="M0-9L2-2L9 0L2 2L0 9L-2 2L-9 0L-2-2Z"/>`;document.getElementById('lsp').innerHTML=sp;
-})();
-const LP=[...document.querySelectorAll('.lp')],LS=[...document.querySelectorAll('.ls')];
+(function(){let r='';for(let i=0;i<24;i++)r+=`<path transform="rotate(${i*15})" d="M-6 -60 L0 -250 L6 -60Z" fill="#f5d27a" opacity=".35"/>`;document.getElementById('rays').innerHTML=r;
+ let sp='';for(let i=0;i<14;i++)sp+=`<path class="ls" d="M0-9L2-2L9 0L2 2L0 9L-2 2L-9 0L-2-2Z"/>`;document.getElementById('lsp').innerHTML=sp})();
+const LS=[...document.querySelectorAll('.ls')];
 function lotus(t){
  const T=t-25.4; if(T<-0.5)return;
- LP.forEach(p=>{const k=ease((T-+p.dataset.d)/1.6);const a=+p.dataset.a*k*(1+0.03*Math.sin(t*1.5));
-  p.setAttribute('opacity',Math.min(1,k*2).toFixed(3));p.setAttribute('transform',`rotate(${a.toFixed(2)}) scale(${(+p.dataset.s*(0.55+0.45*k)).toFixed(3)})`)});
- const dy=document.querySelector('.diya');dy.setAttribute('opacity',ease((T-1.3)/0.7));dy.setAttribute("transform",`translate(0 ${(1-ease((T-1.3)/0.7))*30}) translate(0 -70) scale(1.7) translate(0 70)`);const gl=document.querySelector('.glint');const gk=Math.max(0,Math.sin(t*3));gl.setAttribute('transform',`translate(4 -4) scale(${(0.2+gk).toFixed(3)}) rotate(${t*40})`);gl.setAttribute('opacity',gk.toFixed(3));
- document.getElementById('rays').setAttribute('opacity',(0.9*ease((T-1.0)/1.2)).toFixed(3));
- document.getElementById('rays').setAttribute('transform',`translate(0 -120) rotate(${t*6})`);
+ const k=ease(T/1.0),pk=Math.sin(cl(T/1.2)*Math.PI)*0.06;
+ const rg=document.getElementById('ringG');rg.setAttribute('opacity',k.toFixed(3));
+ rg.setAttribute('transform',`translate(0 ${(-105+(1-k)*40).toFixed(1)}) scale(${(1.45*(0.7+0.3*k+pk)).toFixed(3)})`);
+ const lo=ease((T-0.7)/1.0);document.getElementById('lidG').setAttribute('transform',`translate(0 -18) scale(1 ${(0.08+0.92*lo).toFixed(3)}) translate(0 18)`);
+ const ri=ease((T-1.4)/1.0);const ri2=document.getElementById('ringsIn');ri2.setAttribute('transform',`translate(0 ${((1-ri)*38+Math.sin(t*2)*2*ri).toFixed(1)})`);ri2.setAttribute('opacity',cl((T-1.4)/0.4).toFixed(3));
+ const gl=document.querySelector('.glint');const gk=Math.max(0,Math.sin(t*3));gl.setAttribute('transform',`translate(4 -4) scale(${(0.2+gk).toFixed(3)}) rotate(${(t*40).toFixed(1)})`);gl.setAttribute('opacity',gk.toFixed(3));
+ document.getElementById('rays').setAttribute('opacity',(0.9*ease((T-0.6)/1.2)).toFixed(3));
+ document.getElementById('rays').setAttribute('transform',`translate(0 -120) rotate(${(t*6).toFixed(1)})`);
  document.getElementById('haloC').setAttribute('opacity',(ease(T/1.2)*(0.85+0.15*Math.sin(t*2))).toFixed(3));
- LS.forEach((e,i)=>{const ang=i*25.7*Math.PI/180,rr=150+40*Math.sin(i*1.7);const k=Math.max(0,Math.sin(t*2+i*1.3))*ease((T-1.4)/0.6);
-  e.setAttribute('transform',`translate(${(Math.cos(ang)*rr).toFixed(1)} ${(-120+Math.sin(ang)*rr*0.75).toFixed(1)}) scale(${(0.4+k).toFixed(3)})`);e.setAttribute('opacity',k.toFixed(3))});
+ LS.forEach((e,i)=>{const ang=i*25.7*Math.PI/180,rr=150+40*Math.sin(i*1.7);const q=Math.max(0,Math.sin(t*2+i*1.3))*ease((T-1.0)/0.6);
+  e.setAttribute('transform',`translate(${(Math.cos(ang)*rr).toFixed(1)} ${(-120+Math.sin(ang)*rr*0.75).toFixed(1)}) scale(${(0.4+q).toFixed(3)})`);e.setAttribute('opacity',q.toFixed(3))});
 }
 
 const fxc=document.getElementById('fx'),c=fxc.getContext('2d');c.scale(2,2);
 function render(t){
- document.getElementById('bgimg').style.transform=`scale(${1.0+t*0.0015})`;blooms(t);extra(t);lotus(t);
+ const zz=`scale(${1.0+t*0.0015})`;document.getElementById('bgimg').style.transform=zz;flw.style.transform=zz;blooms(t);extra(t);lotus(t);
  for(const [id,a,b] of SC){const s=document.getElementById(id);let o=t<a?0:1;if(t>b-0.7)o=1-ease((t-(b-0.7))/0.7);s.style.opacity=o;s.style.display=(t<a-0.05||t>b+0.05)?'none':'block'}
  for(const e of els){
   const st=+e.dataset.t,du=+(e.dataset.d||0.9),k=ease((t-st)/du),l=cl((t-st)/du);
